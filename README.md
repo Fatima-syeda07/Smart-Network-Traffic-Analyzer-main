@@ -36,7 +36,6 @@ A modern Windows desktop application built with **C# & WPF/XAML** that provides 
 
 ## 🏛️ Architecture Overview
 
-```
 src/
 ├── App.UI/                    # WPF Presentation Layer
 │   ├── ViewModels/           # MVVM ViewModels with data binding
@@ -48,7 +47,6 @@ src/
 └── App.Infrastructure/       # External Services & Implementations
     ├── Services/            # Concrete implementations
     └── data/               # Blocklist files and configuration
-```
 
 ### 🔧 Core Components
 
@@ -63,18 +61,21 @@ src/
 ### Prerequisites
 - Windows 10/11
 - .NET 8.0 SDK
-- Visual Studio Code (recommended)
+- Visual Studio 2022 (recommended) or VS Code
 
 ### Build & Run
 
-**Option 1: VS Code**
-1. Open the workspace in VS Code
-2. Press `F5` to launch with ".NET Launch App.UI"
-3. Or run task "build:Release" → "run:UI"
+**Option 1: Visual Studio 2022 (easiest)**
+1. Open `SmartNetworkTrafficAnalyzer.sln`
+2. Press `F5` to build and run
 
-**Option 2: Command Line**
-```powershell
-# Clone and navigate to project
+**Option 2: VS Code**
+1. Open the project folder in VS Code
+2. Press `F5` and select ".NET Launch App.UI"
+
+**Option 3: Command Line**
+powershell
+# Clone and navigate
 cd "Smart Network Traffic Analyzer"
 
 # Restore dependencies
@@ -85,16 +86,16 @@ dotnet build SmartNetworkTrafficAnalyzer.sln -c Release
 
 # Run application
 dotnet run --project .\src\App.UI\App.UI.csproj
-```
+
 
 ### 📋 Usage Instructions
 
-1. **Launch the application** - The UI will start monitoring TCP connections automatically
-2. **Generate traffic** - Open browsers, applications, or network tools
-3. **Monitor connections** - View real-time connections in the main data grid
-4. **Analyze enrichment** - Watch as DNS, geolocation, and reputation data populate
-5. **Check security** - Review the Risk column for potential threats
-6. **Select details** - Click any row to see enriched information in the details panel
+1. **Launch the application** – The UI will start monitoring TCP connections automatically
+2. **Generate traffic** – Open browsers, applications, or network tools
+3. **Monitor connections** – View real-time connections in the main data grid
+4. **Analyze enrichment** – Watch as DNS, geolocation, and reputation data populate
+5. **Check security** – Review the Risk column for potential threats
+6. **Select details** – Click any row to see enriched information in the details panel
 
 ## 🛡️ Security Features
 
@@ -112,9 +113,8 @@ dotnet run --project .\src\App.UI\App.UI.csproj
 ## 🔧 Configuration & Extensibility
 
 ### Adding Custom Blocklists
-```
-src/App.Infrastructure/data/blocklist.txt
-```
+File location: `src/App.Infrastructure/data/blocklist.txt`
+
 Add CIDR ranges (one per line):
 ```
 192.0.2.0/24
@@ -134,11 +134,37 @@ public class CustomReputationService : IReputationService
 }
 ```
 
+## ♻️ Refactoring Guide
+
+This project follows **Clean Architecture** and **MVVM** – making many refactorings safe and easy.
+
+### ✅ Safe Refactorings (Output unchanged)
+| Technique | Example |
+|-----------|---------|
+| Rename local variables | `var a` → `var connection` |
+| Extract private methods | Split long method into smaller ones |
+| Reorder code / add comments | No behavioural change |
+| Optimise internal loops | Same output, faster execution |
+
+### ⚠️ Refactorings that may change output (handle with care)
+| Change | Potential effect |
+|--------|------------------|
+| Rename ViewModel property | WPF binding breaks → UI shows empty |
+| Modify business logic (risk scoring) | Different risk labels appear |
+| Change public interface | Compilation errors in other layers |
+| Switch geolocation API | Different country data |
+
+### 🧪 How to verify refactoring
+1. Run the app before and after change
+2. Compare connection list (IPs, ports, in/out bytes)
+3. Check risk labels and country data remain identical
+4. Use unit tests if available
+
 ## 📦 Dependencies
 
-- **Microsoft.Extensions.DependencyInjection** - Service container
-- **OxyPlot.Wpf** - Chart rendering for bandwidth visualization
-- **System.Net.NetworkInformation** - Windows networking APIs
+- **Microsoft.Extensions.DependencyInjection** – Service container
+- **OxyPlot.Wpf** – Chart rendering for bandwidth visualization
+- **System.Net.NetworkInformation** – Windows networking APIs
 
 ## 🎯 Roadmap
 
@@ -152,16 +178,16 @@ public class CustomReputationService : IReputationService
 
 ## 🤝 Contributing
 
-This project follows clean architecture principles and MVVM patterns. Contributions welcome for:
+Contributions are welcome for:
 - Additional reputation providers
 - UI/UX improvements
 - Performance optimizations
 - Documentation enhancements
+
+Please follow the existing MVVM and Clean Architecture patterns.
 
 ## 📄 License
 
 Professional desktop application for network traffic analysis and security monitoring.
 
 ---
-
-**Built with ❤️ using C# & WPF/XAML** | **Architecture: Clean MVVM with DI**
